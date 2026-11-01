@@ -1,0 +1,9 @@
+--- DIAGNÓSTICO DE LEITURA (MUNICÍPIO 01392) ---
+Partidos carregados: 21
+Candidatos cadastrados válidos: 297
+Número de Vagas (Candidatos Eleitos): 21
+Total de Votos Nominais: 192315
+Total de Votos de Legenda: 6096
+Total de Votos Válidos: 198411
+---------------------------------------------------------
+Se os números acima não forem zero, a sua leitura de arquivos está funcionando perfeitamente!
