@@ -27,6 +27,6 @@ public enum Genero {
             }
         }
 
-        throw new IllegalArgumentException("Código de gênero inválido ou desconhecido no CSV: " + codigo);
+        throw new IllegalArgumentException("Código de gênero inválido ou desconhecido: " + codigo);
     }
 }

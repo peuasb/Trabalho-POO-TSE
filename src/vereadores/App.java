@@ -1,7 +1,5 @@
 package vereadores;
 
-import java.io.PrintStream;
-import java.nio.charset.StandardCharsets;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
@@ -23,7 +21,6 @@ public class App {
         String caminhoVotacao = args[2];
         String dataString = args[3];
 
-        // Conversão da data
         LocalDate dataEleicao;
         try {
             DateTimeFormatter formatador = DateTimeFormatter.ofPattern("dd/MM/yyyy");
@@ -33,7 +30,6 @@ public class App {
             return;
         }
 
-        // Inicialização da Eleição
         Eleicao eleicao = new Eleicao(codigoMunicipio, dataEleicao);
 
         // Leitura dos ficheiros CSV

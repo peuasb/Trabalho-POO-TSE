@@ -60,17 +60,11 @@ public class GeradorRelatorios {
                 String votosFormatados = formatadorInteiros.format(c.getVotosNominais());
                 String textoVoto = c.getVotosNominais() > 1 ? "votos" : "voto";
                 
-                System.out.printf("%d - %s%s (%s, %s %s)\n", 
-                    posicao, 
-                    asterisco, 
-                    c.getNomeUrna(), 
-                    c.getPartido().getSiglaPartido(), 
-                    votosFormatados, 
-                    textoVoto
-                );
+                System.out.printf("%d - %s%s (%s, %s %s)\n", posicao, asterisco, c.getNomeUrna(), c.getPartido().getSiglaPartido(), votosFormatados, textoVoto);
                 posicao++;
             }
         }
+
         System.out.println();
     }
 
@@ -84,15 +78,9 @@ public class GeradorRelatorios {
             String votosFormatados = formatadorInteiros.format(c.getVotosNominais());
             String textoVoto = c.getVotosNominais() > 1 ? "votos" : "voto";
             
-            System.out.printf("%d - %s%s (%s, %s %s)\n", 
-                (i + 1),
-                asterisco, 
-                c.getNomeUrna(), 
-                c.getPartido().getSiglaPartido(), 
-                votosFormatados, 
-                textoVoto
-            );
+            System.out.printf("%d - %s%s (%s, %s %s)\n", (i + 1), asterisco, c.getNomeUrna(), c.getPartido().getSiglaPartido(), votosFormatados, textoVoto);
         }
+
         System.out.println();
     }
 
@@ -105,20 +93,10 @@ public class GeradorRelatorios {
 
             if (!c.isEleito()) {
                 String asterisco = c.participaFederacao() ? "*" : "";
-                String votosFormatados =
-                    formatadorInteiros.format(c.getVotosNominais());
-                String textoVoto =
-                    c.getVotosNominais() > 1 ? "votos" : "voto";
+                String votosFormatados = formatadorInteiros.format(c.getVotosNominais());
+                String textoVoto = c.getVotosNominais() > 1 ? "votos" : "voto";
 
-                System.out.printf(
-                    "%d - %s%s (%s, %s %s)\n",
-                    i + 1,
-                    asterisco,
-                    c.getNomeUrna(),
-                    c.getPartido().getSiglaPartido(),
-                    votosFormatados,
-                    textoVoto
-                );
+                System.out.printf("%d - %s%s (%s, %s %s)\n", i + 1, asterisco, c.getNomeUrna(), c.getPartido().getSiglaPartido(), votosFormatados, textoVoto);
             }
         }
 
@@ -129,28 +107,16 @@ public class GeradorRelatorios {
         System.out.println("Eleitos, que se beneficiaram do sistema proporcional:");
         System.out.println("(com sua posição no ranking de mais votados)");
 
-        for (int i = this.numeroVagas;
-            i < this.todosCandidatosOrdenados.size();
-            i++) {
+        for (int i = this.numeroVagas; i < this.todosCandidatosOrdenados.size(); i++) {
 
             Candidato c = this.todosCandidatosOrdenados.get(i);
 
             if (c.isEleito()) {
                 String asterisco = c.participaFederacao() ? "*" : "";
-                String votosFormatados =
-                    formatadorInteiros.format(c.getVotosNominais());
-                String textoVoto =
-                    c.getVotosNominais() > 1 ? "votos" : "voto";
+                String votosFormatados = formatadorInteiros.format(c.getVotosNominais());
+                String textoVoto = c.getVotosNominais() > 1 ? "votos" : "voto";
 
-                System.out.printf(
-                    "%d - %s%s (%s, %s %s)\n",
-                    i + 1,
-                    asterisco,
-                    c.getNomeUrna(),
-                    c.getPartido().getSiglaPartido(),
-                    votosFormatados,
-                    textoVoto
-                );
+                System.out.printf("%d - %s%s (%s, %s %s)\n", i + 1, asterisco, c.getNomeUrna(), c.getPartido().getSiglaPartido(), votosFormatados, textoVoto);
             }
         }
 
@@ -160,37 +126,32 @@ public class GeradorRelatorios {
     private void imprimirRelatorio6VotacaoPartidos() {
         System.out.println("Votação dos partidos e número de candidatos eleitos:");
 
-        List<Partido> partidos = new ArrayList<>(
-            this.eleicao.getPartidos().values()
-        );
+        List<Partido> partidos = new ArrayList<>(this.eleicao.getPartidos().values());
 
         Collections.sort(partidos);
 
         for (int i = 0; i < partidos.size(); i++) {
-        Partido p = partidos.get(i);
+            Partido p = partidos.get(i);
 
-        int total = p.getTotalVotos();
-        int nominais = p.getVotosNominais();
-        int eleitos = p.getQtdCandidatosEleitos();
+            int total = p.getTotalVotos();
+            int nominais = p.getVotosNominais();
+            int eleitos = p.getQtdCandidatosEleitos();
 
-        String textoVoto = total > 1 ? "votos" : "voto";
-        String textoNominal = nominais > 1 ? "nominais" : "nominal";
-        String textoEleitos = eleitos > 1
-            ? "candidatos eleitos"
-            : "candidato eleito";
+            String textoVoto = total > 1 ? "votos" : "voto";
+            String textoNominal = nominais > 1 ? "nominais" : "nominal";
+            String textoEleitos = eleitos > 1 ? "candidatos eleitos" : "candidato eleito";
 
-        System.out.printf(
-            "%d - %s - %d, %s %s (%s %s e %s de legenda), %d %s\n",
-            i + 1,
-            p.getSiglaPartido(),
-            p.getNumeroPartido(),
-            formatadorInteiros.format(total),
-            textoVoto,
-            formatadorInteiros.format(nominais),
-            textoNominal,
-            formatadorInteiros.format(p.getVotosDeLegenda()),
-            eleitos,
-            textoEleitos
+            System.out.printf("%d - %s - %d, %s %s (%s %s e %s de legenda), %d %s\n", 
+                i + 1,
+                p.getSiglaPartido(),
+                p.getNumeroPartido(),
+                formatadorInteiros.format(total),
+                textoVoto,
+                formatadorInteiros.format(nominais),
+                textoNominal,
+                formatadorInteiros.format(p.getVotosDeLegenda()),
+                eleitos,
+                textoEleitos
             );
         }
 
@@ -211,47 +172,41 @@ public class GeradorRelatorios {
         Collections.sort(partidos, new ComparadorPartidoPorMaisVotado());
 
         for (int i = 0; i < partidos.size(); i++) {
-        Partido p = partidos.get(i);
+            Partido p = partidos.get(i);
 
-        Candidato primeiro = p.getCandidatoMaisVotado();
-        Candidato ultimo = p.getCandidatoMenosVotado();
+            Candidato primeiro = p.getCandidatoMaisVotado();
+            Candidato ultimo = p.getCandidatoMenosVotado();
 
-        String textoPrimeiro = primeiro.getVotosNominais() > 1
-            ? "votos" : "voto";
+            String textoPrimeiro = primeiro.getVotosNominais() > 1 ? "votos" : "voto";
 
-        String textoUltimo = ultimo.getVotosNominais() > 1
-            ? "votos" : "voto";
+            String textoUltimo = ultimo.getVotosNominais() > 1 ?  "votos" : "voto";
 
-        System.out.printf(
-            "%d - %s - %d, %s (%d, %s %s) / %s (%d, %s %s)\n",
-            i + 1,
-            p.getSiglaPartido(),
-            p.getNumeroPartido(),
-            primeiro.getNomeUrna(),
-            primeiro.getNumeroCandidato(),
-            formatadorInteiros.format(primeiro.getVotosNominais()),
-            textoPrimeiro,
-            ultimo.getNomeUrna(),
-            ultimo.getNumeroCandidato(),
-            formatadorInteiros.format(ultimo.getVotosNominais()),
-            textoUltimo
-        );
-    }
+            System.out.printf("%d - %s - %d, %s (%d, %s %s) / %s (%d, %s %s)\n",
+                i + 1,
+                p.getSiglaPartido(),
+                p.getNumeroPartido(),
+                primeiro.getNomeUrna(),
+                primeiro.getNumeroCandidato(),
+                formatadorInteiros.format(primeiro.getVotosNominais()),
+                textoPrimeiro,
+                ultimo.getNomeUrna(),
+                ultimo.getNumeroCandidato(),
+                formatadorInteiros.format(ultimo.getVotosNominais()),
+                textoUltimo
+            );
+        }
+
         System.out.println();
     }
 
     private void imprimirRelatorio8FaixaEtaria() {
-        System.out.println(
-            "Eleitos, por faixa etária (na data da eleição):"
-        );
+        System.out.println("Eleitos, por faixa etária (na data da eleição):");
 
         int[] quantidades = new int[5];
 
         for (Candidato c : this.todosCandidatosOrdenados) {
             if (c.isEleito()) {
-                int idade = c.calculaIdade(
-                    this.eleicao.getDataEleicao()
-                );
+                int idade = c.calculaIdade(this.eleicao.getDataEleicao());
 
                 if (idade < 30) {
                     quantidades[0]++;
@@ -276,17 +231,9 @@ public class GeradorRelatorios {
         };
 
         for (int i = 0; i < quantidades.length; i++) {
-            double percentual = this.numeroVagas > 0
-                ? quantidades[i] * 100.0 / this.numeroVagas
-                : 0.0;
+            double percentual = this.numeroVagas > 0 ? quantidades[i] * 100.0 / this.numeroVagas : 0.0;
 
-            System.out.printf(
-                Locale.forLanguageTag("pt-BR"),
-                "%s %d (%.2f%%)\n",
-                rotulos[i],
-                quantidades[i],
-                percentual
-            );
+            System.out.printf(Locale.forLanguageTag("pt-BR"), "%s %d (%.2f%%)\n", rotulos[i], quantidades[i], percentual);
         }
 
         System.out.println();
@@ -308,27 +255,13 @@ public class GeradorRelatorios {
             }
         }
 
-        double percentualFeminino = this.numeroVagas > 0
-            ? feminino * 100.0 / this.numeroVagas
-            : 0.0;
+        double percentualFeminino = this.numeroVagas > 0 ? feminino * 100.0 / this.numeroVagas : 0.0;
 
-        double percentualMasculino = this.numeroVagas > 0
-            ? masculino * 100.0 / this.numeroVagas
-            : 0.0;
+        double percentualMasculino = this.numeroVagas > 0 ? masculino * 100.0 / this.numeroVagas : 0.0;
 
-        System.out.printf(
-            Locale.forLanguageTag("pt-BR"),
-            "Feminino: %d (%.2f%%)\n",
-            feminino,
-            percentualFeminino
-        );
+        System.out.printf(Locale.forLanguageTag("pt-BR"), "Feminino: %d (%.2f%%)\n", feminino, percentualFeminino);
 
-        System.out.printf(
-            Locale.forLanguageTag("pt-BR"),
-            "Masculino: %d (%.2f%%)\n",
-            masculino,
-            percentualMasculino
-        );
+        System.out.printf(Locale.forLanguageTag("pt-BR"), "Masculino: %d (%.2f%%)\n", masculino, percentualMasculino);
 
         System.out.println();
     }
@@ -344,32 +277,15 @@ public class GeradorRelatorios {
 
         int totalValidos = totalNominais + totalLegenda;
 
-        double percentualNominais = totalValidos > 0
-            ? totalNominais * 100.0 / totalValidos
-            : 0.0;
+        double percentualNominais = totalValidos > 0 ? totalNominais * 100.0 / totalValidos : 0.0;
 
-        double percentualLegenda = totalValidos > 0
-            ? totalLegenda * 100.0 / totalValidos
-            : 0.0;
+        double percentualLegenda = totalValidos > 0 ? totalLegenda * 100.0 / totalValidos : 0.0;
 
-        System.out.printf(
-            "Total de votos válidos:    %s\n",
-            formatadorInteiros.format(totalValidos)
-        );
+        System.out.printf("Total de votos válidos:    %s\n", formatadorInteiros.format(totalValidos));
 
-        System.out.printf(
-            Locale.forLanguageTag("pt-BR"),
-            "Total de votos nominais:   %s (%.2f%%)\n",
-            formatadorInteiros.format(totalNominais),
-            percentualNominais
-        );
+        System.out.printf(Locale.forLanguageTag("pt-BR"), "Total de votos nominais:   %s (%.2f%%)\n", formatadorInteiros.format(totalNominais), percentualNominais);
 
-        System.out.printf(
-            Locale.forLanguageTag("pt-BR"),
-            "Total de votos de legenda: %s (%.2f%%)\n",
-            formatadorInteiros.format(totalLegenda),
-            percentualLegenda
-        );
+        System.out.printf(Locale.forLanguageTag("pt-BR"), "Total de votos de legenda: %s (%.2f%%)\n", formatadorInteiros.format(totalLegenda), percentualLegenda);
 
         System.out.println();
     }

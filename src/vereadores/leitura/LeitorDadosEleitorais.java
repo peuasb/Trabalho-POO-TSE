@@ -21,7 +21,8 @@ public abstract class LeitorDadosEleitorais {
         try (FileInputStream fis = new FileInputStream(caminhoArquivo);
             InputStreamReader isr = new InputStreamReader(fis, "ISO-8859-1");
             BufferedReader br = new BufferedReader(isr)) {
-            // Ler a primeira linha (cabeçalho)
+
+            // Ler a primeira linha
             String linhaCabecalho = br.readLine();
             if (linhaCabecalho == null) return; // Ficheiro vazio
             
@@ -38,29 +39,27 @@ public abstract class LeitorDadosEleitorais {
             // Formatar a data (padrão brasileiro)
             DateTimeFormatter formatadorData = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 
-            String linha;
-            // Ler o ficheiro linha a linha até acabar
+            // Ler o arquivo linha a linha até acabar
+            String linha; 
             while ((linha = br.readLine()) != null) {
                 linha = linha.replace("\"", "");
                 String[] valores = linha.split(";");
                 
-                // 1. SEMPRE cadastra o partido primeiro (independente de cargo, município ou situação)
+                // Sempre cadastra o partido primeiro
                 int numeroPartido = Integer.parseInt(valores[cabecalho.get("NR_PARTIDO")]);
                 String siglaPartido = valores[cabecalho.get("SG_PARTIDO")];
                 Partido partido = eleicao.obterOuCriarPartido(numeroPartido, siglaPartido);
                 
-                // 2. Filtra apenas cargo 13 (Vereador), situação != -1 (válido) e município correto
+                // Filtra apenas cargo 13 (Vereador), situação != -1 (válido) e município correto
                 int codigoCargo = Integer.parseInt(valores[cabecalho.get("CD_CARGO")]);
                 int situacaoTurno = Integer.parseInt(valores[cabecalho.get("CD_SIT_TOT_TURNO")]);
                 String codigoMunicipio = valores[cabecalho.get("SG_UE")];
                 
-                if (codigoCargo != 13 
-                        || situacaoTurno == -1 
-                        || Integer.parseInt(codigoMunicipio) != Integer.parseInt(eleicao.getCodigoMunicipio())) {
+                if (codigoCargo != 13 || situacaoTurno == -1 || Integer.parseInt(codigoMunicipio) != Integer.parseInt(eleicao.getCodigoMunicipio())) {
                     continue;
                 }
                 
-                // 3. Instancia e cadastra o candidato válido do município
+                // Instancia e cadastra o candidato válido do município
                 int numeroCandidato = Integer.parseInt(valores[cabecalho.get("NR_CANDIDATO")]);
                 String nomeUrna = valores[cabecalho.get("NM_URNA_CANDIDATO")];
                 int numeroFederacao = Integer.parseInt(valores[cabecalho.get("NR_FEDERACAO")]);
@@ -68,9 +67,7 @@ public abstract class LeitorDadosEleitorais {
                 LocalDate dataNascimento = LocalDate.parse(valores[cabecalho.get("DT_NASCIMENTO")], formatadorData);
                 boolean isEleito = (situacaoTurno == 2 || situacaoTurno == 3);
 
-                Candidato candidato = new Candidato(
-                    numeroCandidato, nomeUrna, numeroFederacao, isEleito, dataNascimento, genero, partido
-                );
+                Candidato candidato = new Candidato(numeroCandidato, nomeUrna, numeroFederacao, isEleito, dataNascimento, genero, partido);
                 eleicao.cadastrarCandidato(candidato);
             }
         }
@@ -80,7 +77,8 @@ public abstract class LeitorDadosEleitorais {
         try (FileInputStream fis = new FileInputStream(caminhoArquivo);
             InputStreamReader isr = new InputStreamReader(fis, "ISO-8859-1");
             BufferedReader br = new BufferedReader(isr)) {
-            // Ler a primeira linha (cabeçalho)
+                
+            // Ler a primeira linha
             String linhaCabecalho = br.readLine();
             if (linhaCabecalho == null) return; // Ficheiro vazio
             

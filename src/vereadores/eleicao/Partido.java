@@ -22,6 +22,11 @@ public class Partido implements Comparable<Partido> {
         this.votosDeLegenda += qtd;
     }   
     
+    public boolean possuiCandidatosComVotosPositivos() {
+        Candidato maisVotado = getCandidatoMaisVotado();
+        return maisVotado != null && maisVotado.getVotosNominais() > 0;
+    }
+
     @Override
     public int compareTo(Partido outro) {
         int comparacaoVotos = Integer.compare(outro.getTotalVotos(), this.getTotalVotos());
@@ -90,11 +95,6 @@ public class Partido implements Comparable<Partido> {
         }
         List<Candidato> ordenados = getCandidatosOrdenados();
         return ordenados.get(ordenados.size() - 1);
-    }
-
-    public boolean possuiCandidatosComVotosPositivos() {
-        Candidato maisVotado = getCandidatoMaisVotado();
-        return maisVotado != null && maisVotado.getVotosNominais() > 0;
     }
 
     public List<Candidato> getCandidatos() {
